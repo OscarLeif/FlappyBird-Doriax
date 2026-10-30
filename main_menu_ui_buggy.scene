@@ -1,0 +1,550 @@
+id: 2230594176
+name: main_menu_ui
+scene:
+  backgroundColor: [0, 0, 0, 0]
+  shadowQuality: low
+  meshLodEnabled: false
+  meshLodThreshold: 1
+  depthPrepassEnabled: false
+  lightState: off
+  globalIlluminationIntensity: 0.1
+  globalIlluminationColor: [1, 1, 1]
+  ambientLight2DIntensity: 1
+  ambientLight2DColor: [1, 1, 1]
+  shadow2DQuality: low
+  ssaoEnabled: false
+  ssaoRadius: 0.5
+  ssaoIntensity: 1
+  ssaoBias: 0.025
+  ssrEnabled: false
+  ssrMaxDistance: 8
+  ssrThickness: 0.5
+  ssrMaxSteps: 48
+  ssrIntensity: 1
+  ssrBlur: 0
+  gravity2D: [0, -9.81]
+  gravity3D: [0, -9.81, 0]
+  fixedResolutionEnabled: false
+  fixedResolutionWidth: 640
+  fixedResolutionHeight: 360
+  fixedResolutionFilter: nearest
+  enableUIEvents: true
+sceneType: scene_ui
+mainCamera: 0
+maxValues:
+  maxSubmeshes: 0
+  maxTilemapTilesRect: 0
+  maxTilemapTiles: 0
+  maxExternalBuffers: 0
+  maxSpriteFrames: 0
+  maxBones: 0
+  maxShapes2D: 0
+  maxShapePoints2D: 0
+  maxShapes3D: 0
+  maxShapeVertices3D: 0
+  maxShapeIndices3D: 0
+shaderKeys:
+  - type: ui
+    properties: 2
+  - type: ui
+    properties: 8
+  - type: ui
+    properties: 9
+  - type: blit
+entities:
+  - type: Entity
+    entity: 1004
+    name: Play Button
+    components:
+      transform:
+        position: [458, 425, 0]
+        rotation: [1, 0, 0, 0]
+        scale: [1, 1, 1]
+        worldPosition: [458, 425, 0]
+        worldRotation: [1, 0, 0, 0]
+        worldScale: [1, 1, 1]
+        localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [458, 425, 0, 1]]
+        modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [458, 425, 0, 1]]
+        normalMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+        visible: true
+        billboardRotation: [1, 0, 0, 0]
+        billboard: false
+        fakeBillboard: false
+        cylindricalBillboard: false
+      ui:
+        primitiveType: triangles
+        vertexCount: 54
+        aabb:
+          min: [0, 0, 0]
+          max: [184, 113, 0]
+        worldAABB:
+          min: [458, 425, 0]
+          max: [642, 538, 0]
+        texture:
+          textureType: 2D
+          source: path
+          path: assets/ui/play_btn.png
+          minFilter: linear
+          magFilter: linear
+          wrapU: repeat
+          wrapV: repeat
+          releaseDataAfterLoad: true
+        color: [0.9, 0.32, 0.055, 1]
+        automaticFlipY: true
+        flipY: false
+        pointerMoved: false
+        focused: false
+      button:
+        label: 1006
+        textureNormal:
+          textureType: 2D
+          source: path
+          path: assets/ui/play_btn.png
+          minFilter: linear
+          magFilter: linear
+          wrapU: repeat
+          wrapV: repeat
+          releaseDataAfterLoad: true
+        textureHovered: ~
+        texturePressed: ~
+        textureDisabled: ~
+        colorNormal: [0.9, 0.32, 0.055, 1]
+        colorHovered: [1, 0.46, 0.09, 1]
+        colorPressed: [0.65, 0.19, 0.025, 1]
+        colorDisabled: [1, 1, 1, 1]
+        scaleHovered: 1.04
+        scalePressed: 0.96
+        transitionTime: 0.08
+        disabled: false
+      uilayout:
+        width: 184
+        height: 113
+        anchorPointLeft: 0
+        anchorPointTop: 0
+        anchorPointRight: 0
+        anchorPointBottom: 0
+        anchorOffsetLeft: 458
+        anchorOffsetTop: 315
+        anchorOffsetRight: 642
+        anchorOffsetBottom: 428
+        positionOffset: [0, 110]
+        pivot: [0.5, 0.5]
+        anchorPreset: NONE
+        usingAnchors: true
+        panel: 0
+        containerBoxIndex: -1
+        scissor: [133.77637, 265.83075, 118.53186, 72.79401]
+        ignoreScissor: false
+        ignoreEvents: false
+      image:
+        patchMarginLeft: 0
+        patchMarginRight: 0
+        patchMarginTop: 0
+        patchMarginBottom: 0
+        textureScaleFactor: 0
+    children:
+      - type: Entity
+        entity: 1006
+        name: Play Label
+        components:
+          transform:
+            position: [0, 0, 0]
+            rotation: [1, 0, 0, 0]
+            scale: [1, 1, 1]
+            worldPosition: [458, 425, 0]
+            worldRotation: [1, 0, 0, 0]
+            worldScale: [1, 1, 1]
+            localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+            modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [458, 425, 0, 1]]
+            normalMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+            visible: false
+            billboardRotation: [1, 0, 0, 0]
+            billboard: false
+            fakeBillboard: false
+            cylindricalBillboard: false
+          ui:
+            primitiveType: triangles
+            vertexCount: 24
+            aabb:
+              min: [0, 0, 0]
+              max: [58, 22.166666, 0]
+            worldAABB:
+              min: [458, 425, 0]
+              max: [516, 447.16666, 0]
+            texture:
+              textureType: 2D
+              source: id
+              id: font|28#6
+              minFilter: linear
+              magFilter: linear
+              wrapU: repeat
+              wrapV: repeat
+              releaseDataAfterLoad: false
+            color: [1, 1, 1, 1]
+            automaticFlipY: true
+            flipY: false
+            pointerMoved: false
+            focused: false
+          uilayout:
+            width: 58
+            height: 28
+            anchorPointLeft: 0
+            anchorPointTop: 0
+            anchorPointRight: 0
+            anchorPointBottom: 0
+            anchorOffsetLeft: 0
+            anchorOffsetTop: 0
+            anchorOffsetRight: 0
+            anchorOffsetBottom: 0
+            positionOffset: [0, 0]
+            pivot: [0, 0]
+            anchorPreset: NONE
+            usingAnchors: true
+            panel: 0
+            containerBoxIndex: -1
+            scissor: [133.77637, 265.83075, 118.53186, 72.79401]
+            ignoreScissor: false
+            ignoreEvents: true
+          text:
+            font: []
+            text: PLAY
+            fontSize: 28
+            multiline: false
+            maxTextSize: 100
+            fixedWidth: false
+            fixedHeight: false
+            pivotBaseline: false
+            pivotCentered: false
+  - type: Entity
+    entity: 1012
+    name: Rank Button
+    components:
+      transform:
+        position: [672, 428, 0]
+        rotation: [1, 0, 0, 0]
+        scale: [1, 1, 1]
+        worldPosition: [672, 428, 0]
+        worldRotation: [1, 0, 0, 0]
+        worldScale: [1, 1, 1]
+        localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [672, 428, 0, 1]]
+        modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [672, 428, 0, 1]]
+        normalMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+        visible: true
+        billboardRotation: [1, 0, 0, 0]
+        billboard: false
+        fakeBillboard: false
+        cylindricalBillboard: false
+      ui:
+        primitiveType: triangles
+        vertexCount: 54
+        aabb:
+          min: [0, 0, 0]
+          max: [184, 113, 0]
+        worldAABB:
+          min: [672, 428, 0]
+          max: [856, 541, 0]
+        texture:
+          textureType: 2D
+          source: path
+          path: assets/ui/rank_btn.png
+          minFilter: linear
+          magFilter: linear
+          wrapU: repeat
+          wrapV: repeat
+          releaseDataAfterLoad: true
+        color: [0.9, 0.32, 0.055, 1]
+        automaticFlipY: true
+        flipY: false
+        pointerMoved: false
+        focused: false
+      button:
+        label: 1013
+        textureNormal:
+          textureType: 2D
+          source: path
+          path: assets/ui/play_btn.png
+          minFilter: linear
+          magFilter: linear
+          wrapU: repeat
+          wrapV: repeat
+          releaseDataAfterLoad: true
+        textureHovered: ~
+        texturePressed: ~
+        textureDisabled: ~
+        colorNormal: [0.9, 0.32, 0.055, 1]
+        colorHovered: [1, 0.46, 0.09, 1]
+        colorPressed: [0.65, 0.19, 0.025, 1]
+        colorDisabled: [1, 1, 1, 1]
+        scaleHovered: 1.04
+        scalePressed: 0.96
+        transitionTime: 0.08
+        disabled: false
+      uilayout:
+        width: 184
+        height: 113
+        anchorPointLeft: 0
+        anchorPointTop: 0
+        anchorPointRight: 0
+        anchorPointBottom: 0
+        anchorOffsetLeft: 672
+        anchorOffsetTop: 318
+        anchorOffsetRight: 856
+        anchorOffsetBottom: 431
+        positionOffset: [0, 110]
+        pivot: [0.5, 0.5]
+        anchorPreset: NONE
+        usingAnchors: true
+        panel: 0
+        containerBoxIndex: -1
+        scissor: [271.63406, 267.76334, 118.53186, 72.79401]
+        ignoreScissor: false
+        ignoreEvents: false
+      image:
+        patchMarginLeft: 0
+        patchMarginRight: 0
+        patchMarginTop: 0
+        patchMarginBottom: 0
+        textureScaleFactor: 0
+    children:
+      - type: Entity
+        entity: 1013
+        name: Play Label
+        components:
+          transform:
+            position: [0, 0, 0]
+            rotation: [1, 0, 0, 0]
+            scale: [1, 1, 1]
+            worldPosition: [672, 428, 0]
+            worldRotation: [1, 0, 0, 0]
+            worldScale: [1, 1, 1]
+            localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+            modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [672, 428, 0, 1]]
+            normalMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+            visible: false
+            billboardRotation: [1, 0, 0, 0]
+            billboard: false
+            fakeBillboard: false
+            cylindricalBillboard: false
+          ui:
+            primitiveType: triangles
+            vertexCount: 24
+            aabb:
+              min: [0, 0, 0]
+              max: [58, 22.166666, 0]
+            worldAABB:
+              min: [672, 428, 0]
+              max: [730, 450.16666, 0]
+            texture:
+              textureType: 2D
+              source: id
+              id: font|28#6
+              minFilter: linear
+              magFilter: linear
+              wrapU: repeat
+              wrapV: repeat
+              releaseDataAfterLoad: false
+            color: [1, 1, 1, 1]
+            automaticFlipY: true
+            flipY: false
+            pointerMoved: false
+            focused: false
+          uilayout:
+            width: 58
+            height: 28
+            anchorPointLeft: 0
+            anchorPointTop: 0
+            anchorPointRight: 0
+            anchorPointBottom: 0
+            anchorOffsetLeft: 0
+            anchorOffsetTop: 0
+            anchorOffsetRight: 58
+            anchorOffsetBottom: 28
+            positionOffset: [0, 0]
+            pivot: [0, 0]
+            anchorPreset: NONE
+            usingAnchors: true
+            panel: 0
+            containerBoxIndex: -1
+            scissor: [271.63406, 267.76334, 118.53186, 72.79401]
+            ignoreScissor: false
+            ignoreEvents: true
+          text:
+            font: []
+            text: PLAY
+            fontSize: 28
+            multiline: false
+            maxTextSize: 100
+            fixedWidth: false
+            fixedHeight: false
+            pivotBaseline: false
+            pivotCentered: false
+  - type: Entity
+    entity: 1005
+    name: Menu UI Controller
+    components:
+      script:
+        scripts:
+          - type: lua
+            path: scripts/MenuUI.lua
+            className: MenuUI
+            enabled: true
+            properties:
+              - name: playButton
+                displayName: Play Button
+                type: EntityReference
+                ptrTypeName: Button
+                value: 1004
+                defaultValue: 0
+              - name: rankButton
+                displayName: Rank Button
+                type: EntityReference
+                ptrTypeName: Button
+                value: 0
+                defaultValue: 0
+              - name: messageText
+                displayName: Message Text
+                type: EntityReference
+                ptrTypeName: Text
+                value: 0
+                defaultValue: 0
+  - type: Entity
+    entity: 1007
+    name: logo_image
+    components:
+      transform:
+        position: [464, 0, 0]
+        rotation: [1, 0, 0, 0]
+        scale: [1, 1, 1]
+        worldPosition: [464, 0, 0]
+        worldRotation: [1, 0, 0, 0]
+        worldScale: [1, 1, 1]
+        localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [464, 0, 0, 1]]
+        modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [464, 0, 0, 1]]
+        normalMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+        visible: true
+        billboardRotation: [1, 0, 0, 0]
+        billboard: false
+        fakeBillboard: false
+        cylindricalBillboard: false
+      ui:
+        primitiveType: triangles
+        vertexCount: 54
+        aabb:
+          min: [0, 0, 0]
+          max: [353, 100, 0]
+        worldAABB:
+          min: [464, 0, 0]
+          max: [817, 100, 0]
+        texture:
+          textureType: 2D
+          source: path
+          path: assets/ui/logo.png
+          minFilter: linear
+          magFilter: linear
+          wrapU: clamp_to_edge
+          wrapV: clamp_to_edge
+          releaseDataAfterLoad: true
+        color: [1, 1, 1, 1]
+        automaticFlipY: true
+        flipY: false
+        pointerMoved: false
+        focused: false
+      uilayout:
+        width: 353
+        height: 100
+        anchorPointLeft: 0.5
+        anchorPointTop: 0
+        anchorPointRight: 0.5
+        anchorPointBottom: 0
+        anchorOffsetLeft: -176
+        anchorOffsetTop: 0
+        anchorOffsetRight: 177
+        anchorOffsetBottom: 100
+        positionOffset: [0, 0]
+        pivot: [0, 0]
+        anchorPreset: CENTER_TOP
+        usingAnchors: true
+        panel: 0
+        containerBoxIndex: -1
+        scissor: [137.64157, 0, 227.40079, 56.467422]
+        ignoreScissor: false
+        ignoreEvents: false
+      image:
+        patchMarginLeft: 0
+        patchMarginRight: 0
+        patchMarginTop: 0
+        patchMarginBottom: 0
+        textureScaleFactor: 0
+  - type: Entity
+    entity: 1017
+    name: version_text
+    components:
+      transform:
+        position: [539.5447, 654.6135, 0]
+        rotation: [1, 0, 0, 0]
+        scale: [1, 1, 1]
+        worldPosition: [539.5447, 654.6135, 0]
+        worldRotation: [1, 0, 0, 0]
+        worldScale: [1, 1, 1]
+        localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [539.5447, 654.6135, 0, 1]]
+        modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [539.5447, 654.6135, 0, 1]]
+        normalMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+        visible: true
+        billboardRotation: [1, 0, 0, 0]
+        billboard: false
+        fakeBillboard: false
+        cylindricalBillboard: false
+      ui:
+        primitiveType: triangles
+        vertexCount: 24
+        aabb:
+          min: [0, 0, 0]
+          max: [32, 16.833334, 0]
+        worldAABB:
+          min: [539.5447, 654.6135, 0]
+          max: [571.5447, 671.44684, 0]
+        texture:
+          textureType: 2D
+          source: id
+          id: font|20#10
+          minFilter: linear
+          magFilter: linear
+          wrapU: repeat
+          wrapV: repeat
+          releaseDataAfterLoad: false
+        color: [1, 1, 1, 1]
+        automaticFlipY: true
+        flipY: false
+        pointerMoved: false
+        focused: false
+      uilayout:
+        width: 241
+        height: 35
+        anchorPointLeft: 0
+        anchorPointTop: 0
+        anchorPointRight: 0
+        anchorPointBottom: 0
+        anchorOffsetLeft: 539
+        anchorOffsetTop: 654
+        anchorOffsetRight: 780
+        anchorOffsetBottom: 689
+        positionOffset: [0, 0]
+        pivot: [0, 0]
+        anchorPreset: NONE
+        usingAnchors: false
+        panel: 0
+        containerBoxIndex: -1
+        scissor: [0, 0, 0, 0]
+        ignoreScissor: false
+        ignoreEvents: false
+      text:
+        font: []
+        text: Text
+        fontSize: 20
+        multiline: true
+        maxTextSize: 100
+        fixedWidth: true
+        fixedHeight: true
+        pivotBaseline: false
+        pivotCentered: false
+shaderKeysHash: ae8a6081095142f8f77d2716ef5a44d99786e7f6

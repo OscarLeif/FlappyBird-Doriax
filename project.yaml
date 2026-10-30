@@ -1,0 +1,27 @@
+name: Flappy Bird
+canvasWidth: 1280
+canvasHeight: 720
+scalingMode: native
+textureStrategy: none
+vsync: true
+windowMode: windowed
+windowWidth: 1280
+windowHeight: 720
+windowResizable: true
+windowTitle: Flappy Bird
+luaDir: .
+android:
+  applicationName: flappy bird
+  packageName: com.doriax.flappybird
+  versionName: 1.0.0
+startSceneId: 2230594175
+loading:
+  sceneId: 2230594177
+  delay: 0.4
+  asyncLoading: true
+scenes:
+  - filepath: main_menu.scene
+  - filepath: main_menu_ui_buggy.scene
+  - filepath: Game.scene
+  - filepath: Game.scene
+  - filepath: LoadingScene.scene
