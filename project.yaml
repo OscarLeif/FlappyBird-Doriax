@@ -23,5 +23,4 @@ scenes:
   - filepath: main_menu.scene
   - filepath: main_menu_ui_buggy.scene
   - filepath: Game.scene
-  - filepath: Game.scene
   - filepath: LoadingScene.scene

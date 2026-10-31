@@ -76,20 +76,20 @@ entities:
         vertexCount: 54
         aabb:
           min: [0, 0, 0]
-          max: [184, 113, 0]
+          max: [197, 113, 0]
         worldAABB:
           min: [458, 425, 0]
-          max: [642, 538, 0]
+          max: [655, 538, 0]
         texture:
           textureType: 2D
           source: path
           path: assets/ui/play_btn.png
-          minFilter: linear
-          magFilter: linear
+          minFilter: nearest
+          magFilter: nearest
           wrapU: repeat
           wrapV: repeat
           releaseDataAfterLoad: true
-        color: [0.9, 0.32, 0.055, 1]
+        color: [1, 1, 1, 1]
         automaticFlipY: true
         flipY: false
         pointerMoved: false
@@ -100,15 +100,15 @@ entities:
           textureType: 2D
           source: path
           path: assets/ui/play_btn.png
-          minFilter: linear
-          magFilter: linear
+          minFilter: nearest
+          magFilter: nearest
           wrapU: repeat
           wrapV: repeat
           releaseDataAfterLoad: true
         textureHovered: ~
         texturePressed: ~
         textureDisabled: ~
-        colorNormal: [0.9, 0.32, 0.055, 1]
+        colorNormal: [1, 1, 1, 1]
         colorHovered: [1, 0.46, 0.09, 1]
         colorPressed: [0.65, 0.19, 0.025, 1]
         colorDisabled: [1, 1, 1, 1]
@@ -117,7 +117,7 @@ entities:
         transitionTime: 0.08
         disabled: false
       uilayout:
-        width: 184
+        width: 197
         height: 113
         anchorPointLeft: 0
         anchorPointTop: 0
@@ -125,7 +125,7 @@ entities:
         anchorPointBottom: 0
         anchorOffsetLeft: 458
         anchorOffsetTop: 315
-        anchorOffsetRight: 642
+        anchorOffsetRight: 655
         anchorOffsetBottom: 428
         positionOffset: [0, 110]
         pivot: [0.5, 0.5]
@@ -133,7 +133,7 @@ entities:
         usingAnchors: true
         panel: 0
         containerBoxIndex: -1
-        scissor: [133.77637, 265.83075, 118.53186, 72.79401]
+        scissor: [393.76126, 387.1927, 131.13107, 75.21735]
         ignoreScissor: false
         ignoreEvents: false
       image:
@@ -202,7 +202,7 @@ entities:
             usingAnchors: true
             panel: 0
             containerBoxIndex: -1
-            scissor: [133.77637, 265.83075, 118.53186, 72.79401]
+            scissor: [393.76126, 387.1927, 131.13107, 75.21735]
             ignoreScissor: false
             ignoreEvents: true
           text:
@@ -220,14 +220,14 @@ entities:
     name: Rank Button
     components:
       transform:
-        position: [672, 428, 0]
+        position: [672, 425, 0]
         rotation: [1, 0, 0, 0]
         scale: [1, 1, 1]
-        worldPosition: [672, 428, 0]
+        worldPosition: [672, 425, 0]
         worldRotation: [1, 0, 0, 0]
         worldScale: [1, 1, 1]
-        localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [672, 428, 0, 1]]
-        modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [672, 428, 0, 1]]
+        localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [672, 425, 0, 1]]
+        modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [672, 425, 0, 1]]
         normalMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
         visible: true
         billboardRotation: [1, 0, 0, 0]
@@ -241,18 +241,18 @@ entities:
           min: [0, 0, 0]
           max: [184, 113, 0]
         worldAABB:
-          min: [672, 428, 0]
-          max: [856, 541, 0]
+          min: [672, 425, 0]
+          max: [856, 538, 0]
         texture:
           textureType: 2D
           source: path
           path: assets/ui/rank_btn.png
-          minFilter: linear
-          magFilter: linear
+          minFilter: nearest
+          magFilter: nearest
           wrapU: repeat
           wrapV: repeat
           releaseDataAfterLoad: true
-        color: [0.9, 0.32, 0.055, 1]
+        color: [1, 1, 1, 1]
         automaticFlipY: true
         flipY: false
         pointerMoved: false
@@ -262,16 +262,16 @@ entities:
         textureNormal:
           textureType: 2D
           source: path
-          path: assets/ui/play_btn.png
-          minFilter: linear
-          magFilter: linear
+          path: assets/ui/rank_btn.png
+          minFilter: nearest
+          magFilter: nearest
           wrapU: repeat
           wrapV: repeat
           releaseDataAfterLoad: true
         textureHovered: ~
         texturePressed: ~
         textureDisabled: ~
-        colorNormal: [0.9, 0.32, 0.055, 1]
+        colorNormal: [1, 1, 1, 1]
         colorHovered: [1, 0.46, 0.09, 1]
         colorPressed: [0.65, 0.19, 0.025, 1]
         colorDisabled: [1, 1, 1, 1]
@@ -287,16 +287,16 @@ entities:
         anchorPointRight: 0
         anchorPointBottom: 0
         anchorOffsetLeft: 672
-        anchorOffsetTop: 318
+        anchorOffsetTop: 315
         anchorOffsetRight: 856
-        anchorOffsetBottom: 431
+        anchorOffsetBottom: 428
         positionOffset: [0, 110]
         pivot: [0.5, 0.5]
         anchorPreset: NONE
         usingAnchors: true
         panel: 0
         containerBoxIndex: -1
-        scissor: [271.63406, 267.76334, 118.53186, 72.79401]
+        scissor: [536.20825, 387.1927, 122.47772, 75.21735]
         ignoreScissor: false
         ignoreEvents: false
       image:
@@ -314,11 +314,11 @@ entities:
             position: [0, 0, 0]
             rotation: [1, 0, 0, 0]
             scale: [1, 1, 1]
-            worldPosition: [672, 428, 0]
+            worldPosition: [672, 425, 0]
             worldRotation: [1, 0, 0, 0]
             worldScale: [1, 1, 1]
             localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-            modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [672, 428, 0, 1]]
+            modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [672, 425, 0, 1]]
             normalMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
             visible: false
             billboardRotation: [1, 0, 0, 0]
@@ -332,8 +332,8 @@ entities:
               min: [0, 0, 0]
               max: [58, 22.166666, 0]
             worldAABB:
-              min: [672, 428, 0]
-              max: [730, 450.16666, 0]
+              min: [672, 425, 0]
+              max: [730, 447.16666, 0]
             texture:
               textureType: 2D
               source: id
@@ -365,7 +365,7 @@ entities:
             usingAnchors: true
             panel: 0
             containerBoxIndex: -1
-            scissor: [271.63406, 267.76334, 118.53186, 72.79401]
+            scissor: [536.20825, 387.1927, 122.47772, 75.21735]
             ignoreScissor: false
             ignoreEvents: true
           text:
@@ -412,14 +412,14 @@ entities:
     name: logo_image
     components:
       transform:
-        position: [464, 0, 0]
+        position: [480, 44.320847, 0]
         rotation: [1, 0, 0, 0]
         scale: [1, 1, 1]
-        worldPosition: [464, 0, 0]
+        worldPosition: [480, 44.320847, 0]
         worldRotation: [1, 0, 0, 0]
         worldScale: [1, 1, 1]
-        localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [464, 0, 0, 1]]
-        modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [464, 0, 0, 1]]
+        localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [480, 44.320847, 0, 1]]
+        modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [480, 44.320847, 0, 1]]
         normalMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
         visible: true
         billboardRotation: [1, 0, 0, 0]
@@ -433,14 +433,14 @@ entities:
           min: [0, 0, 0]
           max: [353, 100, 0]
         worldAABB:
-          min: [464, 0, 0]
-          max: [817, 100, 0]
+          min: [480, 44.320847, 0]
+          max: [833, 144.32085, 0]
         texture:
           textureType: 2D
           source: path
           path: assets/ui/logo.png
-          minFilter: linear
-          magFilter: linear
+          minFilter: nearest
+          magFilter: nearest
           wrapU: clamp_to_edge
           wrapV: clamp_to_edge
           releaseDataAfterLoad: true
@@ -456,17 +456,17 @@ entities:
         anchorPointTop: 0
         anchorPointRight: 0.5
         anchorPointBottom: 0
-        anchorOffsetLeft: -176
-        anchorOffsetTop: 0
-        anchorOffsetRight: 177
-        anchorOffsetBottom: 100
+        anchorOffsetLeft: -160
+        anchorOffsetTop: 44
+        anchorOffsetRight: 193
+        anchorOffsetBottom: 144
         positionOffset: [0, 0]
         pivot: [0, 0]
         anchorPreset: CENTER_TOP
-        usingAnchors: true
+        usingAnchors: false
         panel: 0
         containerBoxIndex: -1
-        scissor: [137.64157, 0, 227.40079, 56.467422]
+        scissor: [408.40536, 133.79741, 234.97086, 66.56401]
         ignoreScissor: false
         ignoreEvents: false
       image:
@@ -506,7 +506,7 @@ entities:
         texture:
           textureType: 2D
           source: id
-          id: font|20#10
+          id: font|20#9
           minFilter: linear
           magFilter: linear
           wrapU: repeat
@@ -547,4 +547,4 @@ entities:
         fixedHeight: true
         pivotBaseline: false
         pivotCentered: false
-shaderKeysHash: ae8a6081095142f8f77d2716ef5a44d99786e7f6
+shaderKeysHash: 43c1dda72a1c1956d23eb4a09df1c00b7aa7d4a2

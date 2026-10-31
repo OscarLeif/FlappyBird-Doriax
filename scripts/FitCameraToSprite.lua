@@ -4,6 +4,8 @@ local FitCameraToSprite = {
     properties = {
         { name = "referenceSprite", displayName = "Height Reference Sprite", type = "Sprite" },
         { name = "bird", displayName = "Bird", type = "Sprite" },
+        { name = "followBird", displayName = "Follow Bird", type = "bool", default = true },
+        { name = "centerVertically", displayName = "Center On Background Height", type = "bool", default = false },
         { name = "xOffset", displayName = "X Offset", type = "float", default = 0.0 }
     }
 }
@@ -15,6 +17,7 @@ function FitCameraToSprite:init()
     self.camera:setRotation(0, 0, 0)
     self.camera.scale = Vector3(1, 1, 1)
     self.xOffset = self.xOffset or 0.0
+    if self.followBird == nil then self.followBird = true end
     if not self.bird then
         print("FitCameraToSprite: assign Bird in the Inspector.")
     end
@@ -40,12 +43,18 @@ function FitCameraToSprite:fit()
     if visibleHeight <= 0 then return end
 
     local halfHeight = visibleHeight / 2
+    if self.centerVertically then
+        local position = self.camera.position
+        local center = self.referenceSprite:getWorldAABB():getCenter()
+        self.camera:setPosition(position.x, center.y, position.z)
+    end
     local halfWidth = halfHeight * width / height
     self.camera:setOrtho(-halfWidth, halfWidth, -halfHeight, halfHeight,
         self.camera.nearClip, self.camera.farClip)
 end
 
 function FitCameraToSprite:updateHorizontalPosition()
+    if not self.followBird then return end
     if not self.bird then return end
     local position = self.camera.position
     local birdPosition = self.bird:getWorldPosition()
