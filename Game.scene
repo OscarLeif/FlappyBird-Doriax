@@ -16,6 +16,7 @@ scene:
   ssaoRadius: 0.5
   ssaoIntensity: 1
   ssaoBias: 0.025
+  ssaoHalfResolution: false
   ssrEnabled: false
   ssrMaxDistance: 8
   ssrThickness: 0.5
@@ -31,21 +32,24 @@ scene:
   enableUIEvents: not_set
 sceneType: scene_3d
 mainCamera: 1007
+visibilityInherited: true
 maxValues:
   maxSubmeshes: 1
   maxTilemapTilesRect: 0
   maxTilemapTiles: 0
   maxExternalBuffers: 0
-  maxSpriteFrames: 0
+  maxSpriteFrames: 1
   maxBones: 0
-  maxShapes2D: 0
-  maxShapePoints2D: 0
+  maxShapes2D: 1
+  maxShapePoints2D: 4
   maxShapes3D: 0
   maxShapeVertices3D: 0
   maxShapeIndices3D: 0
 shaderKeys:
   - type: mesh
     properties: 3075
+  - type: mesh
+    properties: 3402
   - type: sky
   - type: depth
   - type: depth
@@ -55,6 +59,9 @@ shaderKeys:
   - type: ui
     properties: 9
   - type: blit
+childScenes:
+  - id: 4076322005
+    startActive: true
 entities:
   - type: Entity
     entity: 1002
@@ -110,6 +117,11 @@ entities:
                 type: Float
                 value: 120
                 defaultValue: 120
+              - name: flapSpeed
+                displayName: Flap Speed
+                type: Float
+                value: 260
+                defaultValue: 260
               - name: isPlaying
                 displayName: Moving Forward
                 type: Bool
@@ -200,7 +212,7 @@ entities:
         lodBias: 1
         renderInReflectionProbes: true
         shadowsBillboard: true
-        transparent: true
+        transparent: false
         cullingMode: back
         windingOrder: ccw
       sprite:
@@ -222,6 +234,30 @@ entities:
                 type: Float
                 value: 10
                 defaultValue: 10
+      body2d:
+        type: static
+        numShapes: 1
+        shapes:
+          - type: circle
+            source: none
+            pointA: [0, 0]
+            pointB: [0, 0]
+            radius: 0.5
+            loop: false
+            density: 1
+            friction: 0.6
+            restitution: 0
+            rollingResistance: 0
+            tangentSpeed: 0
+            sensor: false
+            enableHitEvents: false
+            contactEvents: false
+            preSolveEvents: false
+            sensorEvents: false
+            categoryBits: 1
+            maskBits: 65535
+            groupIndex: 0
+            vertices: ~
   - type: Entity
     entity: 1007
     name: Camera
@@ -246,11 +282,11 @@ entities:
         target: [0, 0, 0]
         up: [0, 1, 0]
         leftClip: 0
-        rightClip: 684
+        rightClip: 1195
         bottomClip: 0
-        topClip: 533
+        topClip: 542
         yfov: 0.75
-        aspect: 1.2833021
+        aspect: 2.204797
         nearClip: 0.2
         farClip: 200
         renderToTexture: false
@@ -688,4 +724,313 @@ entities:
             flipY: true
             textureScaleFactor: 0
             pivotPreset: bottom_left
-shaderKeysHash: 33453167191198714e463482ed808a79d3d689d1
+  - type: Entity
+    entity: 1149
+    name: pipe_obstacle
+    components:
+      transform:
+        position: [0, 0, 0]
+        rotation: [1, 0, 0, 0]
+        scale: [1, 1, 1]
+        worldPosition: [0, 0, 0]
+        worldRotation: [1, 0, 0, 0]
+        worldScale: [1, 1, 1]
+        localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+        modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+        normalMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+        visible: true
+        billboardRotation: [1, 0, 0, 0]
+        billboard: false
+        fakeBillboard: false
+        cylindricalBillboard: false
+    children:
+      - type: Entity
+        entity: 1150
+        name: pipe_down
+        components:
+          transform:
+            position: [0, -140.12238, 5]
+            rotation: [1, 0, 0, 0]
+            scale: [1, 1, 1]
+            worldPosition: [0, -140.12238, 5]
+            worldRotation: [1, 0, 0, 0]
+            worldScale: [1, 1, 1]
+            localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, -140.12238, 5, 1]]
+            modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, -140.12238, 5, 1]]
+            normalMatrix: [[1, 0, 0, 0], [0, 1, 0, 140.12238], [0, 0, 1, -5], [0, 0, 0, 1]]
+            visible: true
+            billboardRotation: [1, 0, 0, 0]
+            billboard: false
+            fakeBillboard: false
+            cylindricalBillboard: false
+          mesh:
+            submeshes:
+              - material:
+                  baseColorFactor: [1, 1, 1, 1]
+                  metallicFactor: 1
+                  roughnessFactor: 1
+                  alphaCutoff: 0.5
+                  foliageTransmission: 0
+                  alphaMode: AUTO
+                  emissiveFactor: [0, 0, 0]
+                  baseColorTexture:
+                    textureType: 2D
+                    source: path
+                    path: assets/sprites/pipe-green.png
+                    minFilter: linear
+                    magFilter: linear
+                    wrapU: clamp_to_edge
+                    wrapV: clamp_to_edge
+                    releaseDataAfterLoad: true
+                  baseColorTexCoord: 0
+                  metallicRoughnessTexCoord: 0
+                  occlusionTexCoord: 0
+                  emissiveTexCoord: 0
+                  normalTexCoord: 0
+                  name: ""
+                textureRect: [0, 0, 1, 1]
+                primitiveType: triangles
+                vertexCount: 6
+                faceCulling: false
+                textureShadow: true
+                overrideFields: 128
+                hasTexCoord1: true
+                hasTexCoord2: false
+                hasNormalMap: false
+                hasTangent: true
+                hasVertexColor3: false
+                hasVertexColor4: true
+                hasTextureRect: true
+                hasSkinning: false
+                hasMorphTarget: false
+                hasMorphNormal: false
+                hasMorphTangent: false
+            normAdjustJoint: 1
+            normAdjustWeight: 1
+            aabb:
+              min: [-26, -0, 0]
+              max: [26, 320, 0]
+            verticesAABB:
+              min: [-26, -0, 0]
+              max: [26, 320, 0]
+            worldAABB:
+              min: [-26, -140.12238, 5]
+              max: [26, 179.87762, 5]
+            receiveLights: true
+            receiveIBL: false
+            castShadows: true
+            receiveShadows: true
+            lodEnabled: true
+            lodBias: 1
+            renderInReflectionProbes: true
+            shadowsBillboard: true
+            transparent: true
+            cullingMode: back
+            windingOrder: ccw
+          sprite:
+            width: 52
+            height: 320
+            automaticFlipY: true
+            flipY: true
+            textureScaleFactor: 0
+            pivotPreset: bottom_center
+            framesRect:
+              - name: frame_0
+                rect: [0, 0, 1, 1]
+          body2d:
+            type: static
+            numShapes: 1
+            shapes:
+              - type: polygon
+                source: none
+                pointA: [0, 0]
+                pointB: [0, 0]
+                radius: 0
+                loop: false
+                density: 1
+                friction: 0
+                restitution: 0
+                rollingResistance: 0
+                tangentSpeed: 0
+                sensor: false
+                enableHitEvents: false
+                contactEvents: false
+                preSolveEvents: false
+                sensorEvents: false
+                categoryBits: 4
+                maskBits: 1
+                groupIndex: 0
+                vertices:
+                  - [-26, 0]
+                  - [26, 0]
+                  - [26, 320]
+                  - [-26, 320]
+      - type: Entity
+        entity: 1152
+        name: pipe_up
+        components:
+          transform:
+            position: [0, 648.52924, 5]
+            rotation: [-4.371139e-08, 0, 0, 1]
+            scale: [1, 1, 1]
+            worldPosition: [0, 648.52924, 5]
+            worldRotation: [-4.371139e-08, 0, 0, 1]
+            worldScale: [1, 1, 1]
+            localMatrix: [[-1, -8.742278e-08, 0, 0], [8.742278e-08, -1, 0, 0], [0, 0, 1, 0], [0, 648.52924, 5, 1]]
+            modelMatrix: [[-1, -8.742278e-08, 0, 0], [8.742278e-08, -1, 0, 0], [0, 0, 1, 0], [0, 648.52924, 5, 1]]
+            normalMatrix: [[-1, -8.742278e-08, 0, 5.6696226e-05], [8.742278e-08, -1, 0, 648.52924], [0, 0, 1, -5], [0, 0, -0, 1]]
+            visible: true
+            billboardRotation: [1, 0, 0, 0]
+            billboard: false
+            fakeBillboard: false
+            cylindricalBillboard: false
+          mesh:
+            submeshes:
+              - material:
+                  baseColorFactor: [1, 1, 1, 1]
+                  metallicFactor: 1
+                  roughnessFactor: 1
+                  alphaCutoff: 0.5
+                  foliageTransmission: 0
+                  alphaMode: AUTO
+                  emissiveFactor: [0, 0, 0]
+                  baseColorTexture:
+                    textureType: 2D
+                    source: path
+                    path: assets/sprites/pipe-green.png
+                    minFilter: linear
+                    magFilter: linear
+                    wrapU: clamp_to_edge
+                    wrapV: clamp_to_edge
+                    releaseDataAfterLoad: true
+                  baseColorTexCoord: 0
+                  metallicRoughnessTexCoord: 0
+                  occlusionTexCoord: 0
+                  emissiveTexCoord: 0
+                  normalTexCoord: 0
+                  name: ""
+                textureRect: [0, 0, 1, 1]
+                primitiveType: triangles
+                vertexCount: 6
+                faceCulling: false
+                textureShadow: true
+                overrideFields: 128
+                hasTexCoord1: true
+                hasTexCoord2: false
+                hasNormalMap: false
+                hasTangent: true
+                hasVertexColor3: false
+                hasVertexColor4: true
+                hasTextureRect: true
+                hasSkinning: false
+                hasMorphTarget: false
+                hasMorphNormal: false
+                hasMorphTangent: false
+            normAdjustJoint: 1
+            normAdjustWeight: 1
+            aabb:
+              min: [-26, -0, 0]
+              max: [26, 320, 0]
+            verticesAABB:
+              min: [-26, -0, 0]
+              max: [26, 320, 0]
+            worldAABB:
+              min: [-26, 328.52924, 5]
+              max: [26.000029, 648.52924, 5]
+            receiveLights: true
+            receiveIBL: false
+            castShadows: true
+            receiveShadows: true
+            lodEnabled: true
+            lodBias: 1
+            renderInReflectionProbes: true
+            shadowsBillboard: true
+            transparent: true
+            cullingMode: back
+            windingOrder: ccw
+          sprite:
+            width: 52
+            height: 320
+            automaticFlipY: true
+            flipY: true
+            textureScaleFactor: 0
+            pivotPreset: bottom_center
+            framesRect:
+              - name: frame_0
+                rect: [0, 0, 1, 1]
+          body2d:
+            type: static
+            numShapes: 1
+            shapes:
+              - type: polygon
+                source: none
+                pointA: [0, 0]
+                pointB: [0, 0]
+                radius: 0
+                loop: false
+                density: 1
+                friction: 0
+                restitution: 0
+                rollingResistance: 0
+                tangentSpeed: 0
+                sensor: false
+                enableHitEvents: false
+                contactEvents: false
+                preSolveEvents: false
+                sensorEvents: false
+                categoryBits: 4
+                maskBits: 1
+                groupIndex: 0
+                vertices:
+                  - [-26, 0]
+                  - [26, 0]
+                  - [26, 320]
+                  - [-26, 320]
+      - type: Entity
+        entity: 1153
+        name: score_sensor
+        components:
+          transform:
+            position: [0, 179.87762, 5]
+            rotation: [1, 0, 0, 0]
+            scale: [1, 1, 1]
+            worldPosition: [0, 179.87762, 5]
+            worldRotation: [1, 0, 0, 0]
+            worldScale: [1, 1, 1]
+            localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 179.87762, 5, 1]]
+            modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 179.87762, 5, 1]]
+            normalMatrix: [[1, 0, 0, 0], [0, 1, 0, -179.87762], [0, 0, 1, -5], [0, 0, 0, 1]]
+            visible: false
+            billboardRotation: [1, 0, 0, 0]
+            billboard: false
+            fakeBillboard: false
+            cylindricalBillboard: false
+          body2d:
+            type: static
+            numShapes: 1
+            shapes:
+              - type: polygon
+                source: none
+                pointA: [0, 0]
+                pointB: [0, 0]
+                radius: 0
+                loop: false
+                density: 1
+                friction: 0.6
+                restitution: 0
+                rollingResistance: 0
+                tangentSpeed: 0
+                sensor: true
+                enableHitEvents: false
+                contactEvents: false
+                preSolveEvents: false
+                sensorEvents: true
+                categoryBits: 8
+                maskBits: 1
+                groupIndex: 0
+                vertices:
+                  - [-26, 0]
+                  - [26, 0]
+                  - [26, 148.65163]
+                  - [-26, 148.65163]
+shaderKeysHash: ""

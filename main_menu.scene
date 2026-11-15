@@ -16,6 +16,7 @@ scene:
   ssaoRadius: 0.5
   ssaoIntensity: 1
   ssaoBias: 0.025
+  ssaoHalfResolution: false
   ssrEnabled: false
   ssrMaxDistance: 8
   ssrThickness: 0.5
@@ -31,15 +32,16 @@ scene:
   enableUIEvents: not_set
 sceneType: scene_3d
 mainCamera: 1005
+visibilityInherited: true
 maxValues:
   maxSubmeshes: 1
   maxTilemapTilesRect: 0
   maxTilemapTiles: 0
   maxExternalBuffers: 0
-  maxSpriteFrames: 0
+  maxSpriteFrames: 1
   maxBones: 128
-  maxShapes2D: 0
-  maxShapePoints2D: 0
+  maxShapes2D: 1
+  maxShapePoints2D: 4
   maxShapes3D: 0
   maxShapeVertices3D: 0
   maxShapeIndices3D: 0
@@ -548,6 +550,16 @@ entities:
                 ptrTypeName: Sprite
                 value: 1025
                 defaultValue: 0
+              - name: followBird
+                displayName: Follow Bird
+                type: Bool
+                value: true
+                defaultValue: true
+              - name: centerVertically
+                displayName: Center On Background Height
+                type: Bool
+                value: false
+                defaultValue: false
               - name: xOffset
                 displayName: X Offset
                 type: Float
@@ -643,4 +655,94 @@ entities:
         flipY: true
         textureScaleFactor: 0
         pivotPreset: bottom_left
-shaderKeysHash: d919eb5a5b9530bfac78e2e4c3841346d35127ae
+  - type: Entity
+    entity: 1151
+    name: Sprite_bg1 3
+    components:
+      transform:
+        position: [0, 0, 0]
+        rotation: [1, 0, 0, 0]
+        scale: [1, 1, 1]
+        worldPosition: [0, 0, 0]
+        worldRotation: [1, 0, 0, 0]
+        worldScale: [1, 1, 1]
+        localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+        modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+        normalMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+        visible: true
+        billboardRotation: [1, 0, 0, 0]
+        billboard: false
+        fakeBillboard: false
+        cylindricalBillboard: false
+      mesh:
+        submeshes:
+          - material:
+              baseColorFactor: [1, 1, 1, 1]
+              metallicFactor: 1
+              roughnessFactor: 1
+              alphaCutoff: 0.5
+              foliageTransmission: 0
+              alphaMode: AUTO
+              emissiveFactor: [0, 0, 0]
+              baseColorTexture:
+                textureType: 2D
+                source: path
+                path: assets/sprites/background-day.png
+                minFilter: linear
+                magFilter: linear
+                wrapU: clamp_to_edge
+                wrapV: clamp_to_edge
+                releaseDataAfterLoad: true
+              baseColorTexCoord: 0
+              metallicRoughnessTexCoord: 0
+              occlusionTexCoord: 0
+              emissiveTexCoord: 0
+              normalTexCoord: 0
+              name: ""
+            textureRect: [0, 0, 1, 1]
+            primitiveType: triangles
+            vertexCount: 6
+            faceCulling: false
+            textureShadow: true
+            overrideFields: 12416
+            hasTexCoord1: true
+            hasTexCoord2: false
+            hasNormalMap: false
+            hasTangent: true
+            hasVertexColor3: false
+            hasVertexColor4: true
+            hasTextureRect: true
+            hasSkinning: false
+            hasMorphTarget: false
+            hasMorphNormal: false
+            hasMorphTangent: false
+        normAdjustJoint: 1
+        normAdjustWeight: 1
+        aabb:
+          min: [-0, -0, 0]
+          max: [288, 512, 0]
+        verticesAABB:
+          min: [-0, -0, 0]
+          max: [288, 512, 0]
+        worldAABB:
+          min: [0, 0, 0]
+          max: [288, 512, 0]
+        receiveLights: false
+        receiveIBL: false
+        castShadows: false
+        receiveShadows: false
+        lodEnabled: false
+        lodBias: 1
+        renderInReflectionProbes: false
+        shadowsBillboard: true
+        transparent: false
+        cullingMode: back
+        windingOrder: ccw
+      sprite:
+        width: 288
+        height: 512
+        automaticFlipY: true
+        flipY: true
+        textureScaleFactor: 1
+        pivotPreset: bottom_left
+shaderKeysHash: 893517234ece8b7b26a0fae817c546f15da6f3f8
