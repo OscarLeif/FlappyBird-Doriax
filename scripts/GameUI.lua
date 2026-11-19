@@ -8,8 +8,10 @@ function GameUI:init()
     self.gameOverView.visible = false
     self.scoreLabel = Text(self.scene, self.scene:findEntity("score_display"))
     self.restartButton = Button(self.scene, self.scene:findEntity("ok_btn"))
+    self.menuButton = Button(self.scene, self.scene:findEntity("menu_btn"))
     self.restarting = false
     RegisterEvent(self, self.restartButton:getButtonComponent().onRelease, "onRestart")
+    RegisterEvent(self, self.menuButton:getButtonComponent().onRelease, "onMenu")
     RegisterEngineEvent(self, "onUpdate")
     self:onUpdate()
 end
@@ -29,6 +31,15 @@ function GameUI:onRestart()
     if not SceneManager.loadScene("Game") then
         self.restarting = false
         print("GameUI: could not restart Game.")
+    end
+end
+
+function GameUI:onMenu()
+    if not GameState.gameOver or self.restarting or SceneManager.loading then return end
+    self.restarting = true
+    if not SceneManager.loadScene("main_menu") then
+        self.restarting = false
+        print("GameUI: could not load main_menu.")
     end
 end
 

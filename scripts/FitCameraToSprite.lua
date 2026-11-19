@@ -45,6 +45,9 @@ function FitCameraToSprite:fit()
     local halfHeight = visibleHeight / 2
     if self.centerVertically then
         local position = self.camera.position
+        -- Android workaround for a world AABB that is not finite during init:
+        -- local spritePosition = self.referenceSprite:getWorldPosition()
+        -- self.camera:setPosition(position.x, spritePosition.y + halfHeight, position.z)
         local center = self.referenceSprite:getWorldAABB():getCenter()
         self.camera:setPosition(position.x, center.y, position.z)
     end

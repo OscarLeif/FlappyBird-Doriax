@@ -112,14 +112,14 @@ entities:
         name: score_display
         components:
           transform:
-            position: [515, 86, 0]
+            position: [550.4, 100.8, 0]
             rotation: [1, 0, 0, 0]
             scale: [1, 1, 1]
-            worldPosition: [515, 86, 0]
+            worldPosition: [550.4, 100.8, 0]
             worldRotation: [1, 0, 0, 0]
             worldScale: [1, 1, 1]
-            localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [515, 86, 0, 1]]
-            modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [515, 86, 0, 1]]
+            localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [550.4, 100.8, 0, 1]]
+            modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [550.4, 100.8, 0, 1]]
             normalMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
             visible: true
             billboardRotation: [1, 0, 0, 0]
@@ -133,12 +133,12 @@ entities:
               min: [0, 0, 0]
               max: [41, 74.625, 0]
             worldAABB:
-              min: [515, 86, 0]
-              max: [556, 160.625, 0]
+              min: [550.4, 100.8, 0]
+              max: [591.4, 175.425, 0]
             texture:
               textureType: 2D
               source: id
-              id: font|93#6
+              id: font|93#4
               minFilter: linear
               magFilter: linear
               wrapU: repeat
@@ -150,16 +150,16 @@ entities:
             pointerMoved: false
             focused: false
           uilayout:
-            width: 317
-            height: 98
-            anchorPointLeft: 0.5
-            anchorPointTop: 0
-            anchorPointRight: 0.5
-            anchorPointBottom: 0
-            anchorOffsetLeft: -125
-            anchorOffsetTop: 86
-            anchorOffsetRight: 192
-            anchorOffsetBottom: 184
+            width: 244
+            height: 94
+            anchorPointLeft: 0.43
+            anchorPointTop: 0.14
+            anchorPointRight: 0.62
+            anchorPointBottom: 0.27
+            anchorOffsetLeft: 0
+            anchorOffsetTop: 0
+            anchorOffsetRight: 0
+            anchorOffsetBottom: 0
             positionOffset: [0, 0]
             pivot: [0, 0]
             anchorPreset: NONE
@@ -224,14 +224,14 @@ entities:
         name: Image
         components:
           transform:
-            position: [391, 220, 0]
+            position: [396.8, 180, 0]
             rotation: [1, 0, 0, 0]
             scale: [1, 1, 1]
-            worldPosition: [391, 220, 0]
+            worldPosition: [396.8, 180, 0]
             worldRotation: [1, 0, 0, 0]
             worldScale: [1, 1, 1]
-            localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [391, 220, 0, 1]]
-            modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [391, 220, 0, 1]]
+            localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [396.8, 180, 0, 1]]
+            modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [396.8, 180, 0, 1]]
             normalMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
             visible: true
             billboardRotation: [1, 0, 0, 0]
@@ -243,10 +243,10 @@ entities:
             vertexCount: 54
             aabb:
               min: [0, 0, 0]
-              max: [499, 281, 0]
+              max: [433, 216, 0]
             worldAABB:
-              min: [391, 220, 0]
-              max: [890, 501, 0]
+              min: [396.8, 180, 0]
+              max: [829.8, 396, 0]
             texture:
               textureType: 2D
               source: path
@@ -262,23 +262,23 @@ entities:
             pointerMoved: false
             focused: false
           uilayout:
-            width: 499
-            height: 281
-            anchorPointLeft: 0.5
-            anchorPointTop: 0.5
-            anchorPointRight: 0.5
-            anchorPointBottom: 0.5
-            anchorOffsetLeft: -249
-            anchorOffsetTop: -140
-            anchorOffsetRight: 250
-            anchorOffsetBottom: 141
+            width: 433
+            height: 216
+            anchorPointLeft: 0.31
+            anchorPointTop: 0.25
+            anchorPointRight: 0.63
+            anchorPointBottom: 0.55
+            anchorOffsetLeft: 0
+            anchorOffsetTop: 0
+            anchorOffsetRight: 23
+            anchorOffsetBottom: 0
             positionOffset: [0, 0]
             pivot: [0, 0]
-            anchorPreset: CENTER
-            usingAnchors: false
+            anchorPreset: NONE
+            usingAnchors: true
             panel: 0
             containerBoxIndex: -1
-            scissor: [383.38495, 154.7317, 212.29681, 119.54991]
+            scissor: [164, 202.34866, 0, 170.60953]
             ignoreScissor: false
             ignoreEvents: false
           image:
@@ -292,14 +292,14 @@ entities:
         name: ok_btn
         components:
           transform:
-            position: [472, 512, 0]
+            position: [396.8, 424.8, 0]
             rotation: [1, 0, 0, 0]
             scale: [1, 1, 1]
-            worldPosition: [472, 512, 0]
+            worldPosition: [396.8, 424.8, 0]
             worldRotation: [1, 0, 0, 0]
             worldScale: [1, 1, 1]
-            localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [472, 512, 0, 1]]
-            modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [472, 512, 0, 1]]
+            localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [396.8, 424.8, 0, 1]]
+            modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [396.8, 424.8, 0, 1]]
             normalMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
             visible: true
             billboardRotation: [1, 0, 0, 0]
@@ -311,10 +311,10 @@ entities:
             vertexCount: 54
             aabb:
               min: [0, 0, 0]
-              max: [351, 109, 0]
+              max: [192, 72, 0]
             worldAABB:
-              min: [472, 512, 0]
-              max: [823, 621, 0]
+              min: [396.8, 424.8, 0]
+              max: [588.8, 496.8, 0]
             texture:
               textureType: 2D
               source: path
@@ -353,20 +353,20 @@ entities:
             disabled: false
             focusable: true
           uilayout:
-            width: 351
-            height: 109
-            anchorPointLeft: 0
-            anchorPointTop: 0
-            anchorPointRight: 0
-            anchorPointBottom: 1
-            anchorOffsetLeft: 472
-            anchorOffsetTop: 512
-            anchorOffsetRight: 823
-            anchorOffsetBottom: -99
+            width: 192
+            height: 72
+            anchorPointLeft: 0.31
+            anchorPointTop: 0.59
+            anchorPointRight: 0.46
+            anchorPointBottom: 0.69
+            anchorOffsetLeft: 0
+            anchorOffsetTop: 0
+            anchorOffsetRight: 0
+            anchorOffsetBottom: 0
             positionOffset: [0, 0]
             pivot: [0, 0]
             anchorPreset: NONE
-            usingAnchors: false
+            usingAnchors: true
             panel: 0
             containerBoxIndex: -1
             scissor: [0, 0, 0, 0]
@@ -384,14 +384,14 @@ entities:
             name: Label
             components:
               transform:
-                position: [150.5, 44.5, 0]
+                position: [71, 26, 0]
                 rotation: [1, 0, 0, 0]
                 scale: [1, 1, 1]
-                worldPosition: [622.5, 556.5, 0]
+                worldPosition: [467.8, 450.8, 0]
                 worldRotation: [1, 0, 0, 0]
                 worldScale: [1, 1, 1]
-                localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [150.5, 44.5, 0, 1]]
-                modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [622.5, 556.5, 0, 1]]
+                localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [71, 26, 0, 1]]
+                modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [467.8, 450.8, 0, 1]]
                 normalMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
                 visible: false
                 billboardRotation: [1, 0, 0, 0]
@@ -405,12 +405,12 @@ entities:
                   min: [0, 0, 0]
                   max: [50, 16.833334, 0]
                 worldAABB:
-                  min: [622.5, 556.5, 0]
-                  max: [672.5, 573.3333, 0]
+                  min: [467.8, 450.8, 0]
+                  max: [517.8, 467.63333, 0]
                 texture:
                   textureType: 2D
                   source: id
-                  id: font|20#13
+                  id: font|20#10
                   minFilter: linear
                   magFilter: linear
                   wrapU: repeat
@@ -451,4 +451,168 @@ entities:
                 fixedHeight: false
                 pivotBaseline: false
                 pivotCentered: false
-shaderKeysHash: 31f52229611294e11a0dc1e0dceea13874b1080b
+      - type: Entity
+        entity: 1014
+        name: menu_btn
+        components:
+          transform:
+            position: [601.6, 424.8, 0]
+            rotation: [1, 0, 0, 0]
+            scale: [1, 1, 1]
+            worldPosition: [601.6, 424.8, 0]
+            worldRotation: [1, 0, 0, 0]
+            worldScale: [1, 1, 1]
+            localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [601.6, 424.8, 0, 1]]
+            modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [601.6, 424.8, 0, 1]]
+            normalMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+            visible: true
+            billboardRotation: [1, 0, 0, 0]
+            billboard: false
+            fakeBillboard: false
+            cylindricalBillboard: false
+          ui:
+            primitiveType: triangles
+            vertexCount: 54
+            aabb:
+              min: [0, 0, 0]
+              max: [167, 72, 0]
+            worldAABB:
+              min: [601.6, 424.8, 0]
+              max: [768.6, 496.8, 0]
+            texture:
+              textureType: 2D
+              source: path
+              path: assets/sprites/share_btn.png
+              minFilter: linear
+              magFilter: linear
+              wrapU: repeat
+              wrapV: repeat
+              releaseDataAfterLoad: true
+            color: [1, 1, 1, 1]
+            automaticFlipY: true
+            flipY: false
+            pointerMoved: false
+            focused: false
+          button:
+            label: 1015
+            textureNormal:
+              textureType: 2D
+              source: path
+              path: assets/sprites/share_btn.png
+              minFilter: linear
+              magFilter: linear
+              wrapU: repeat
+              wrapV: repeat
+              releaseDataAfterLoad: true
+            textureHovered: ~
+            texturePressed: ~
+            textureDisabled: ~
+            colorNormal: [1, 1, 1, 1]
+            colorHovered: [1, 1, 1, 1]
+            colorPressed: [1, 1, 1, 1]
+            colorDisabled: [1, 1, 1, 1]
+            scaleHovered: 1
+            scalePressed: 1
+            transitionTime: 0
+            disabled: false
+            focusable: true
+          uilayout:
+            width: 167
+            height: 72
+            anchorPointLeft: 0.47
+            anchorPointTop: 0.59
+            anchorPointRight: 0.6
+            anchorPointBottom: 0.69
+            anchorOffsetLeft: 0
+            anchorOffsetTop: 0
+            anchorOffsetRight: 0
+            anchorOffsetBottom: 0
+            positionOffset: [0, 0]
+            pivot: [0, 0]
+            anchorPreset: NONE
+            usingAnchors: true
+            panel: 0
+            containerBoxIndex: -1
+            scissor: [0, 0, 0, 0]
+            ignoreScissor: false
+            ignoreEvents: false
+          image:
+            patchMarginLeft: 0
+            patchMarginRight: 0
+            patchMarginTop: 0
+            patchMarginBottom: 0
+            textureScaleFactor: 0
+        children:
+          - type: Entity
+            entity: 1015
+            name: Label
+            components:
+              transform:
+                position: [58.5, 26, 0]
+                rotation: [1, 0, 0, 0]
+                scale: [1, 1, 1]
+                worldPosition: [660.1, 450.8, 0]
+                worldRotation: [1, 0, 0, 0]
+                worldScale: [1, 1, 1]
+                localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [58.5, 26, 0, 1]]
+                modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [660.1, 450.8, 0, 1]]
+                normalMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+                visible: false
+                billboardRotation: [1, 0, 0, 0]
+                billboard: false
+                fakeBillboard: false
+                cylindricalBillboard: false
+              ui:
+                primitiveType: triangles
+                vertexCount: 36
+                aabb:
+                  min: [0, 0, 0]
+                  max: [50, 16.833334, 0]
+                worldAABB:
+                  min: [660.1, 450.8, 0]
+                  max: [710.1, 467.63333, 0]
+                texture:
+                  textureType: 2D
+                  source: id
+                  id: font|20#10
+                  minFilter: linear
+                  magFilter: linear
+                  wrapU: repeat
+                  wrapV: repeat
+                  releaseDataAfterLoad: false
+                color: [0, 0, 0, 1]
+                automaticFlipY: true
+                flipY: false
+                pointerMoved: false
+                focused: false
+              uilayout:
+                width: 50
+                height: 20
+                anchorPointLeft: 0.5
+                anchorPointTop: 0.5
+                anchorPointRight: 0.5
+                anchorPointBottom: 0.5
+                anchorOffsetLeft: -25
+                anchorOffsetTop: -10
+                anchorOffsetRight: 25
+                anchorOffsetBottom: 10
+                positionOffset: [0, 0]
+                pivot: [0, 0]
+                anchorPreset: CENTER
+                usingAnchors: true
+                panel: 0
+                containerBoxIndex: -1
+                scissor: [0, 0, 0, 0]
+                ignoreScissor: false
+                ignoreEvents: true
+              text:
+                font: []
+                text: Button
+                fontSize: 20
+                multiline: true
+                maxTextSize: 100
+                fixedWidth: false
+                fixedHeight: false
+                pivotBaseline: false
+                pivotCentered: false
+shaderKeysHash: 1c1a1abc55150b25abe265c1174a6bec44e5ae55

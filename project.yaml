@@ -1,7 +1,7 @@
 name: Flappy Bird
 canvasWidth: 1280
 canvasHeight: 720
-scalingMode: native
+scalingMode: fitwidth
 textureStrategy: none
 vsync: true
 windowMode: windowed
@@ -10,6 +10,13 @@ windowHeight: 720
 windowResizable: true
 windowTitle: Flappy Bird
 luaDir: .
+export:
+  sourceCode:
+    graphicBackends:
+      - opengl
+      - opengles
+      - d3d11
+      - vulkan
 android:
   applicationName: flappy bird
   packageName: com.doriax.flappybird
@@ -21,7 +28,7 @@ loading:
   asyncLoading: true
 scenes:
   - filepath: main_menu.scene
-  - filepath: main_menu_ui_buggy.scene
+  - filepath: main_menu_ui.scene
   - filepath: Game.scene
   - filepath: LoadingScene.scene
   - filepath: GameUI.scene

@@ -16,6 +16,7 @@ scene:
   ssaoRadius: 0.5
   ssaoIntensity: 1
   ssaoBias: 0.025
+  ssaoHalfResolution: false
   ssrEnabled: false
   ssrMaxDistance: 8
   ssrThickness: 0.5
@@ -31,6 +32,7 @@ scene:
   enableUIEvents: true
 sceneType: scene_ui
 mainCamera: 1001
+visibilityInherited: true
 maxValues:
   maxSubmeshes: 0
   maxTilemapTilesRect: 0
@@ -169,4 +171,4 @@ entities:
                 type: Float
                 value: 0.3
                 defaultValue: 0.3
-shaderKeysHash: 3c5122c6769f4fb7c1a637143afea8b3fa8b2d8c
+shaderKeysHash: 1d9996c246d2d012d9e8929a6e152120ec47e3d9

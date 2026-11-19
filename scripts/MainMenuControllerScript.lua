@@ -16,13 +16,8 @@ local LEFT = -672
 local GROUND_Y = 0
 local GROUND_Z = 2 -- Toward the camera, in front of the backgrounds at Z = 0.
 
--- Separate images: swap textures rather than using atlas frame rectangles.
-local BIRD_FRAMES = {
-    "assets/sprites/yellowbird-downflap.png",
-    "assets/sprites/yellowbird-midflap.png",
-    "assets/sprites/yellowbird-upflap.png",
-    "assets/sprites/yellowbird-midflap.png"
-}
+-- Keep one texture resident while selecting down, middle, and up frames.
+local BIRD_FRAMES = { 0, 1, 2, 1 }
 
 function MainMenuControllerScript:init()
     self.speed = self.speed or 120.0
@@ -44,7 +39,8 @@ function MainMenuControllerScript:init()
     self.birdFrame = 1
     -- Doriax resolves the Inspector slot to a Sprite before init().
     if self.bird then
-        self.bird:setTexture(BIRD_FRAMES[1])
+        self.bird:setTexture("assets/sprites/yellowbird-sheet.png")
+        self.bird:setTextureRect(BIRD_FRAMES[1] / 3, 0, 1 / 3, 1)
     else
         print("MainMenuControllerScript: assign a Sprite to the Bird slot in the Inspector.")
     end
@@ -57,7 +53,7 @@ function MainMenuControllerScript:onUpdate()
         self.birdPhase = (self.birdPhase + Engine.deltatime * self.flapFPS) % #BIRD_FRAMES
         local frame = math.floor(self.birdPhase) + 1
         if frame ~= self.birdFrame then
-            self.bird:setTexture(BIRD_FRAMES[frame])
+            self.bird:setTextureRect(BIRD_FRAMES[frame] / 3, 0, 1 / 3, 1)
             self.birdFrame = frame
         end
     end
