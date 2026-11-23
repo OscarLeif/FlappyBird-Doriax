@@ -23,6 +23,14 @@ scene:
   ssrMaxSteps: 48
   ssrIntensity: 1
   ssrBlur: 0
+  bloomEnabled: false
+  bloomThreshold: 0.8
+  bloomKnee: 0.5
+  bloomIntensity: 1
+  bloomRadius: 0.7
+  hdrEnabled: false
+  exposure: 1
+  toneMapping: none
   gravity2D: [0, -9.81]
   gravity3D: [0, -9.81, 0]
   fixedResolutionEnabled: false
@@ -51,6 +59,9 @@ shaderKeys:
   - type: ui
     properties: 9
   - type: blit
+  - type: bloomdown
+  - type: bloomup
+  - type: tonemap
 entities:
   - type: Entity
     entity: 1013
@@ -138,7 +149,7 @@ entities:
             texture:
               textureType: 2D
               source: id
-              id: font|93#4
+              id: font|93#2
               minFilter: linear
               magFilter: linear
               wrapU: repeat
@@ -251,8 +262,8 @@ entities:
               textureType: 2D
               source: path
               path: assets/sprites/gameover_panel.png
-              minFilter: linear
-              magFilter: linear
+              minFilter: nearest
+              magFilter: nearest
               wrapU: repeat
               wrapV: repeat
               releaseDataAfterLoad: true
@@ -278,7 +289,7 @@ entities:
             usingAnchors: true
             panel: 0
             containerBoxIndex: -1
-            scissor: [164, 202.34866, 0, 170.60953]
+            scissor: [58.40458, 309.8438, 387.54767, 193.32635]
             ignoreScissor: false
             ignoreEvents: false
           image:
@@ -319,8 +330,8 @@ entities:
               textureType: 2D
               source: path
               path: assets/sprites/ok_btn.png
-              minFilter: linear
-              magFilter: linear
+              minFilter: nearest
+              magFilter: nearest
               wrapU: clamp_to_edge
               wrapV: clamp_to_edge
               releaseDataAfterLoad: true
@@ -335,8 +346,8 @@ entities:
               textureType: 2D
               source: path
               path: assets/sprites/ok_btn.png
-              minFilter: linear
-              magFilter: linear
+              minFilter: nearest
+              magFilter: nearest
               wrapU: clamp_to_edge
               wrapV: clamp_to_edge
               releaseDataAfterLoad: true
@@ -344,8 +355,8 @@ entities:
             texturePressed: ~
             textureDisabled: ~
             colorNormal: [1, 1, 1, 1]
-            colorHovered: [1, 1, 1, 1]
-            colorPressed: [1, 1, 1, 1]
+            colorHovered: [0.3647635, 0.3365932, 0.3365932, 1]
+            colorPressed: [0.090962835, 0.090962835, 0.090962835, 1]
             colorDisabled: [1, 1, 1, 1]
             scaleHovered: 1
             scalePressed: 1
@@ -410,7 +421,7 @@ entities:
                 texture:
                   textureType: 2D
                   source: id
-                  id: font|20#10
+                  id: font|20#9
                   minFilter: linear
                   magFilter: linear
                   wrapU: repeat
@@ -456,14 +467,14 @@ entities:
         name: menu_btn
         components:
           transform:
-            position: [601.6, 424.8, 0]
+            position: [614.39996, 424.8, 0]
             rotation: [1, 0, 0, 0]
             scale: [1, 1, 1]
-            worldPosition: [601.6, 424.8, 0]
+            worldPosition: [614.39996, 424.8, 0]
             worldRotation: [1, 0, 0, 0]
             worldScale: [1, 1, 1]
-            localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [601.6, 424.8, 0, 1]]
-            modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [601.6, 424.8, 0, 1]]
+            localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [614.39996, 424.8, 0, 1]]
+            modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [614.39996, 424.8, 0, 1]]
             normalMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
             visible: true
             billboardRotation: [1, 0, 0, 0]
@@ -475,16 +486,16 @@ entities:
             vertexCount: 54
             aabb:
               min: [0, 0, 0]
-              max: [167, 72, 0]
+              max: [218, 72, 0]
             worldAABB:
-              min: [601.6, 424.8, 0]
-              max: [768.6, 496.8, 0]
+              min: [614.39996, 424.8, 0]
+              max: [832.39996, 496.8, 0]
             texture:
               textureType: 2D
               source: path
               path: assets/sprites/share_btn.png
-              minFilter: linear
-              magFilter: linear
+              minFilter: nearest
+              magFilter: nearest
               wrapU: repeat
               wrapV: repeat
               releaseDataAfterLoad: true
@@ -499,8 +510,8 @@ entities:
               textureType: 2D
               source: path
               path: assets/sprites/share_btn.png
-              minFilter: linear
-              magFilter: linear
+              minFilter: nearest
+              magFilter: nearest
               wrapU: repeat
               wrapV: repeat
               releaseDataAfterLoad: true
@@ -508,8 +519,8 @@ entities:
             texturePressed: ~
             textureDisabled: ~
             colorNormal: [1, 1, 1, 1]
-            colorHovered: [1, 1, 1, 1]
-            colorPressed: [1, 1, 1, 1]
+            colorHovered: [0.5647963, 0.5647963, 0.5647963, 1]
+            colorPressed: [0.32610676, 0.31970698, 0.31970698, 1]
             colorDisabled: [1, 1, 1, 1]
             scaleHovered: 1
             scalePressed: 1
@@ -517,11 +528,11 @@ entities:
             disabled: false
             focusable: true
           uilayout:
-            width: 167
+            width: 218
             height: 72
-            anchorPointLeft: 0.47
+            anchorPointLeft: 0.48
             anchorPointTop: 0.59
-            anchorPointRight: 0.6
+            anchorPointRight: 0.65
             anchorPointBottom: 0.69
             anchorOffsetLeft: 0
             anchorOffsetTop: 0
@@ -548,14 +559,14 @@ entities:
             name: Label
             components:
               transform:
-                position: [58.5, 26, 0]
+                position: [84, 26, 0]
                 rotation: [1, 0, 0, 0]
                 scale: [1, 1, 1]
-                worldPosition: [660.1, 450.8, 0]
+                worldPosition: [698.39996, 450.8, 0]
                 worldRotation: [1, 0, 0, 0]
                 worldScale: [1, 1, 1]
-                localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [58.5, 26, 0, 1]]
-                modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [660.1, 450.8, 0, 1]]
+                localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [84, 26, 0, 1]]
+                modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [698.39996, 450.8, 0, 1]]
                 normalMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
                 visible: false
                 billboardRotation: [1, 0, 0, 0]
@@ -569,12 +580,12 @@ entities:
                   min: [0, 0, 0]
                   max: [50, 16.833334, 0]
                 worldAABB:
-                  min: [660.1, 450.8, 0]
-                  max: [710.1, 467.63333, 0]
+                  min: [698.39996, 450.8, 0]
+                  max: [748.39996, 467.63333, 0]
                 texture:
                   textureType: 2D
                   source: id
-                  id: font|20#10
+                  id: font|20#9
                   minFilter: linear
                   magFilter: linear
                   wrapU: repeat
@@ -615,4 +626,4 @@ entities:
                 fixedHeight: false
                 pivotBaseline: false
                 pivotCentered: false
-shaderKeysHash: 1c1a1abc55150b25abe265c1174a6bec44e5ae55
+shaderKeysHash: c3306a3523de0cfc047828b3c7dbd0a1a8e7525b

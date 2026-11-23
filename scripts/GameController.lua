@@ -13,6 +13,20 @@ local GameController = {
     }
 }
 
+local function actionPressed()
+    if Input.isMousePressed(Input.MOUSE_BUTTON_LEFT) or Input.isTouch()
+        or Input.isKeyPressed(Input.KEY_SPACE) or Input.isKeyPressed(Input.KEY_ENTER) then
+        return true
+    end
+    for index = 0, Input.numGamepads() - 1 do
+        local id = Input.getGamepadId(index)
+        if Input.isGamepadButtonPressed(id, Input.GAMEPAD_BUTTON_A) then
+            return true
+        end
+    end
+    return false
+end
+
 function GameController:init()
     GameState.reset()
     if not self.bird or not self.camera then
@@ -49,9 +63,9 @@ function GameController:init()
     self.flapPending = false
     self.pipes = PipeSpawner.new(self.scene, self.bird, self.camera)
     RegisterEvent(self, self.scene:getPhysicsSystem().beginSensorContact2D, "onPipeSensor")
-    -- Ignore a held press carried over from the menu. Mouse and touch are
-    -- combined so touch-to-mouse emulation cannot trigger two actions.
-    self.inputHeld = Input.isMousePressed(Input.MOUSE_BUTTON_LEFT) or Input.isTouch()
+    -- Ignore a held press carried over from the menu. Treat touch and its
+    -- emulated mouse press as one action.
+    self.inputHeld = actionPressed()
     RegisterEngineEvent(self, "onFixedUpdate")
     RegisterEngineEvent(self, "onUpdate")
 end
@@ -110,7 +124,7 @@ end
 function GameController:onUpdate()
     -- Check before input so a tap cannot rescue an already grounded bird.
     self:checkGroundContact()
-    local pressed = Input.isMousePressed(Input.MOUSE_BUTTON_LEFT) or Input.isTouch()
+    local pressed = actionPressed()
     if pressed and not self.inputHeld and self.isPlaying then
         if not self.started then
             self.started = true

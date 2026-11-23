@@ -2,7 +2,7 @@ id: 2230594175
 name: main_menu
 scene:
   backgroundColor: [0.25, 0.45, 0.65, 1]
-  shadowQuality: low
+  shadowQuality: none
   meshLodEnabled: false
   meshLodThreshold: 1
   depthPrepassEnabled: false
@@ -23,6 +23,14 @@ scene:
   ssrMaxSteps: 48
   ssrIntensity: 1
   ssrBlur: 0
+  bloomEnabled: false
+  bloomThreshold: 0.8
+  bloomKnee: 0.5
+  bloomIntensity: 1
+  bloomRadius: 0.7
+  hdrEnabled: false
+  exposure: 1
+  toneMapping: none
   gravity2D: [0, -9.81]
   gravity3D: [0, -9.81, 0]
   fixedResolutionEnabled: false
@@ -30,7 +38,7 @@ scene:
   fixedResolutionHeight: 360
   fixedResolutionFilter: nearest
   enableUIEvents: not_set
-sceneType: scene_3d
+sceneType: scene_2d
 mainCamera: 1005
 visibilityInherited: true
 maxValues:
@@ -61,6 +69,9 @@ shaderKeys:
   - type: depth
     properties: 129
   - type: blit
+  - type: bloomdown
+  - type: bloomup
+  - type: tonemap
 childScenes:
   - id: 2230594176
     startActive: true
@@ -92,8 +103,7 @@ entities:
       script:
         scripts:
           - type: lua
-            # Android workaround: path: scripts/GroundScroll.lua
-            path: scripts\GroundScroll.lua
+            path: scripts/GroundScroll.lua
             className: GroundScroll
             enabled: true
             properties:
@@ -108,8 +118,7 @@ entities:
                 value: true
                 defaultValue: true
           - type: lua
-            # Android workaround: path: scripts/MainMenuControllerScript.lua
-            path: scripts\MainMenuControllerScript.lua
+            path: scripts/MainMenuControllerScript.lua
             className: MainMenuControllerScript
             enabled: true
             properties:
@@ -176,8 +185,7 @@ entities:
       script:
         scripts:
           - type: lua
-            # Android workaround: path: scripts/FitCameraToSprite.lua
-            path: scripts\FitCameraToSprite.lua
+            path: scripts/FitCameraToSprite.lua
             className: FitCameraToSprite
             enabled: true
             properties:
@@ -749,4 +757,4 @@ entities:
             flipY: true
             textureScaleFactor: 0
             pivotPreset: bottom_left
-shaderKeysHash: ""
+shaderKeysHash: 39546f2a5ac56cfb93c0eb99d2137afd80456b79

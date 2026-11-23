@@ -23,6 +23,14 @@ scene:
   ssrMaxSteps: 48
   ssrIntensity: 1
   ssrBlur: 0
+  bloomEnabled: false
+  bloomThreshold: 0.8
+  bloomKnee: 0.5
+  bloomIntensity: 1
+  bloomRadius: 0.7
+  hdrEnabled: false
+  exposure: 1
+  toneMapping: none
   gravity2D: [0, -9.81]
   gravity3D: [0, -9.81, 0]
   fixedResolutionEnabled: false
@@ -59,6 +67,9 @@ shaderKeys:
   - type: ui
     properties: 9
   - type: blit
+  - type: bloomdown
+  - type: bloomup
+  - type: tonemap
 childScenes:
   - id: 4076322005
     startActive: true
@@ -1033,4 +1044,4 @@ entities:
                   - [26, 0]
                   - [26, 148.65163]
                   - [-26, 148.65163]
-shaderKeysHash: 3e3b5cc86b6c3d21d67c779b3ca555d3c0815004
+shaderKeysHash: 0ea7e88a9e3f6053430bbf1ed83d1ac4780d9ce8

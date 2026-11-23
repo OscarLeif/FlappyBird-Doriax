@@ -23,6 +23,14 @@ scene:
   ssrMaxSteps: 48
   ssrIntensity: 1
   ssrBlur: 0
+  bloomEnabled: false
+  bloomThreshold: 0.8
+  bloomKnee: 0.5
+  bloomIntensity: 1
+  bloomRadius: 0.7
+  hdrEnabled: false
+  exposure: 1
+  toneMapping: none
   gravity2D: [0, -9.81]
   gravity3D: [0, -9.81, 0]
   fixedResolutionEnabled: false
@@ -53,6 +61,9 @@ shaderKeys:
   - type: ui
     properties: 9
   - type: blit
+  - type: bloomdown
+  - type: bloomup
+  - type: tonemap
 entities:
   - type: Entity
     entity: 1005
@@ -142,7 +153,7 @@ entities:
         usingAnchors: true
         panel: 0
         containerBoxIndex: -1
-        scissor: [433.57877, 0, 323.0309, 0]
+        scissor: [117.74937, 265.17807, 188.69604, 48.177734]
         ignoreScissor: false
         ignoreEvents: false
       image:
@@ -182,7 +193,7 @@ entities:
         texture:
           textureType: 2D
           source: id
-          id: font|20#10
+          id: font|20#9
           minFilter: linear
           magFilter: linear
           wrapU: repeat
@@ -273,14 +284,14 @@ entities:
         name: Play Button
         components:
           transform:
-            position: [0.5, 27, 0]
+            position: [6, 27, 0]
             rotation: [1, 0, 0, 0]
             scale: [1, 1, 1]
-            worldPosition: [448.5, 437.4, 0]
+            worldPosition: [454, 437.4, 0]
             worldRotation: [1, 0, 0, 0]
             worldScale: [1, 1, 1]
-            localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0.5, 27, 0, 1]]
-            modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [448.5, 437.4, 0, 1]]
+            localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [6, 27, 0, 1]]
+            modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [454, 437.4, 0, 1]]
             normalMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
             visible: true
             billboardRotation: [1, 0, 0, 0]
@@ -292,10 +303,10 @@ entities:
             vertexCount: 54
             aabb:
               min: [0, 0, 0]
-              max: [197, 113, 0]
+              max: [180, 113, 0]
             worldAABB:
-              min: [448.5, 437.4, 0]
-              max: [645.5, 550.4, 0]
+              min: [454, 437.4, 0]
+              max: [634, 550.4, 0]
             texture:
               textureType: 2D
               source: path
@@ -334,15 +345,15 @@ entities:
             disabled: false
             focusable: true
           uilayout:
-            width: 197
+            width: 180
             height: 113
             anchorPointLeft: 0.5
             anchorPointTop: 0.5
             anchorPointRight: 0.5
             anchorPointBottom: 0.5
-            anchorOffsetLeft: -98
+            anchorOffsetLeft: -90
             anchorOffsetTop: -56
-            anchorOffsetRight: 99
+            anchorOffsetRight: 90
             anchorOffsetBottom: 57
             positionOffset: [0, 0]
             pivot: [0.5, 0.5]
@@ -368,11 +379,11 @@ entities:
                 position: [0, 0, 0]
                 rotation: [1, 0, 0, 0]
                 scale: [1, 1, 1]
-                worldPosition: [448.5, 437.4, 0]
+                worldPosition: [454, 437.4, 0]
                 worldRotation: [1, 0, 0, 0]
                 worldScale: [1, 1, 1]
                 localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-                modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [448.5, 437.4, 0, 1]]
+                modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [454, 437.4, 0, 1]]
                 normalMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
                 visible: false
                 billboardRotation: [1, 0, 0, 0]
@@ -386,8 +397,8 @@ entities:
                   min: [0, 0, 0]
                   max: [58, 22.166666, 0]
                 worldAABB:
-                  min: [448.5, 437.4, 0]
-                  max: [506.5, 459.56665, 0]
+                  min: [454, 437.4, 0]
+                  max: [512, 459.56665, 0]
                 texture:
                   textureType: 2D
                   source: id
@@ -437,14 +448,14 @@ entities:
         name: Rank Button
         components:
           transform:
-            position: [197, 27, 0]
+            position: [192, 27, 0]
             rotation: [1, 0, 0, 0]
             scale: [1, 1, 1]
-            worldPosition: [645, 437.4, 0]
+            worldPosition: [640, 437.4, 0]
             worldRotation: [1, 0, 0, 0]
             worldScale: [1, 1, 1]
-            localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [197, 27, 0, 1]]
-            modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [645, 437.4, 0, 1]]
+            localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [192, 27, 0, 1]]
+            modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [640, 437.4, 0, 1]]
             normalMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
             visible: true
             billboardRotation: [1, 0, 0, 0]
@@ -458,8 +469,8 @@ entities:
               min: [0, 0, 0]
               max: [184, 113, 0]
             worldAABB:
-              min: [645, 437.4, 0]
-              max: [829, 550.4, 0]
+              min: [640, 437.4, 0]
+              max: [824, 550.4, 0]
             texture:
               textureType: 2D
               source: path
@@ -532,11 +543,11 @@ entities:
                 position: [0, 0, 0]
                 rotation: [1, 0, 0, 0]
                 scale: [1, 1, 1]
-                worldPosition: [645, 437.4, 0]
+                worldPosition: [640, 437.4, 0]
                 worldRotation: [1, 0, 0, 0]
                 worldScale: [1, 1, 1]
                 localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-                modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [645, 437.4, 0, 1]]
+                modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [640, 437.4, 0, 1]]
                 normalMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
                 visible: false
                 billboardRotation: [1, 0, 0, 0]
@@ -550,8 +561,8 @@ entities:
                   min: [0, 0, 0]
                   max: [58, 22.166666, 0]
                 worldAABB:
-                  min: [645, 437.4, 0]
-                  max: [703, 459.56665, 0]
+                  min: [640, 437.4, 0]
+                  max: [698, 459.56665, 0]
                 texture:
                   textureType: 2D
                   source: id
@@ -596,4 +607,4 @@ entities:
                 fixedHeight: false
                 pivotBaseline: false
                 pivotCentered: false
-shaderKeysHash: 7f764636f7b21bb8e86f8338d264285e4bfa033a
+shaderKeysHash: ad713b8444b490746552a946e7f01d97901522e8

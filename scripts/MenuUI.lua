@@ -16,6 +16,7 @@ function MenuUI:init()
 
     if self.playButton then
         RegisterEvent(self, self.playButton:getButtonComponent().onRelease, "onPlay")
+        self.playButton:setFocus()
     else
         print("MenuUI: assign Play Button in the Inspector.")
     end

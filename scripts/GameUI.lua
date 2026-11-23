@@ -10,6 +10,7 @@ function GameUI:init()
     self.restartButton = Button(self.scene, self.scene:findEntity("ok_btn"))
     self.menuButton = Button(self.scene, self.scene:findEntity("menu_btn"))
     self.restarting = false
+    self.gameOverFocused = false
     RegisterEvent(self, self.restartButton:getButtonComponent().onRelease, "onRestart")
     RegisterEvent(self, self.menuButton:getButtonComponent().onRelease, "onMenu")
     RegisterEngineEvent(self, "onUpdate")
@@ -19,6 +20,10 @@ end
 function GameUI:onUpdate()
     self.hud.visible = not GameState.gameOver
     self.gameOverView.visible = GameState.gameOver
+    if GameState.gameOver and not self.gameOverFocused then
+        self.restartButton:setFocus()
+        self.gameOverFocused = true
+    end
     if self.displayedScore ~= GameState.score then
         self.displayedScore = GameState.score
         self.scoreLabel.text = tostring(GameState.score)
