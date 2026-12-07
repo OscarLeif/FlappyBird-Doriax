@@ -6,8 +6,9 @@ local GameController = {
         { name = "bird", displayName = "Bird", type = "Sprite" },
         { name = "camera", displayName = "Game Camera", type = "Camera" },
         { name = "backgroundGroup", displayName = "Background Group", type = "Object" },
-        { name = "forwardSpeed", displayName = "Forward Speed", type = "float", default = 120.0 },
-        { name = "flapSpeed", displayName = "Flap Speed", type = "float", default = 260.0 },
+        { name = "forwardSpeed", displayName = "Forward Speed", type = "float", default = 165.0 },
+        { name = "flapSpeed", displayName = "Flap Speed", type = "float", default = 220.0 },
+        { name = "enableRotation", displayName = "Enable Rotation", type = "bool", default = false },
         { name = "isPlaying", displayName = "Moving Forward", type = "bool", default = true },
         { name = "cameraOffset", displayName = "Camera X Offset", type = "float", default = 0.0 }
     }
@@ -33,9 +34,9 @@ function GameController:init()
         print("GameController: assign Bird and Game Camera in the Inspector.")
         return
     end
-    self.forwardSpeed = self.forwardSpeed or 120.0
+    self.forwardSpeed = self.forwardSpeed or 165.0
     self.cameraOffset = self.cameraOffset or 0.0
-    self.flapSpeed = self.flapSpeed or 260.0
+    self.flapSpeed = self.flapSpeed or 220.0
     if self.backgroundGroup then
         self.backgroundStart = self.backgroundGroup.position
         -- Use the initial follow destination, not the editor camera position,
@@ -46,10 +47,10 @@ function GameController:init()
     self.birdBody = self.bird:getBody2D()
     -- Configure gameplay physics here, including when the editor still has
     -- the original static placeholder body in its open scene.
-    -- The game bird uses a bottom-left sprite pivot.
+    -- The scene already centers the bird's sprite pivot.
     self.birdBody.type = BodyType.DYNAMIC
     self.birdBody:removeAllShapes()
-    self.birdBody:createCircleShape(Vector2(self.bird.width / 2, self.bird.height / 2),
+    self.birdBody:createCircleShape(Vector2(0, 0),
         math.min(self.bird.width, self.bird.height) / 2)
     self.birdBody:setShapeFriction(0)
     self.birdBody:setShapeRestitution(0)
@@ -58,6 +59,8 @@ function GameController:init()
     self.birdBody.fixedRotation = true
     self.birdBody.gravityScale = 0
     self.birdBody.linearVelocity = Vector2(0, 0)
+    self.birdTilt = 0
+    self.rotationWasEnabled = false
     self.started = false
     self.gameOver = false
     self.flapPending = false
@@ -112,7 +115,7 @@ function GameController:onFixedUpdate()
     self:checkGroundContact()
     if self.gameOver then return end
     local velocity = self.birdBody.linearVelocity
-    local verticalSpeed = self.started and velocity.y or 0
+    local verticalSpeed = self.started and math.max(-200, velocity.y) or 0
     if self.flapPending then
         verticalSpeed = math.max(0, self.flapSpeed)
         self.flapPending = false
@@ -128,12 +131,35 @@ function GameController:onUpdate()
     if pressed and not self.inputHeld and self.isPlaying then
         if not self.started then
             self.started = true
-            self.birdBody.gravityScale = 1
-        else
-            self.flapPending = true
+            -- Box2D gravity is in meters/s^2; Doriax velocity is in scene points/s
+            -- (64 points per meter), so a large gravity scale overwhelms a flap.
+            self.birdBody.gravityScale = 0.8
+        end
+        self.flapPending = true
+        if self.enableRotation then
+            self.birdTilt = 35
+            self.bird:setRotation(0, 0, self.birdTilt)
         end
     end
     self.inputHeld = pressed
+    if not self.enableRotation and self.rotationWasEnabled then
+        self.birdTilt = 0
+        self.bird:setRotation(0, 0, 0)
+    end
+    self.rotationWasEnabled = self.enableRotation == true
+    if self.enableRotation and self.started and not self.gameOver then
+        local verticalSpeed = self.flapPending and self.flapSpeed or self.birdBody.linearVelocity.y
+        local targetTilt
+        if verticalSpeed >= 0 then
+            targetTilt = 35 * math.min(1, verticalSpeed / math.max(1, self.flapSpeed))
+        else
+            targetTilt = -90 * math.min(1, -verticalSpeed / 200)
+        end
+        local turnSpeed = targetTilt > self.birdTilt and 25 or 10
+        local blend = 1 - math.exp(-turnSpeed * math.max(0, Engine.deltatime))
+        self.birdTilt = self.birdTilt + (targetTilt - self.birdTilt) * blend
+        self.bird:setRotation(0, 0, self.birdTilt)
+    end
     self.pipes:update(self.started)
     if self.camera then
         local position = self.camera.position

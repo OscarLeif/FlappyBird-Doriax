@@ -9,14 +9,16 @@ scene:
   lightState: on
   globalIlluminationIntensity: 0.2
   globalIlluminationColor: [1, 1, 1]
+  skyLightingIntensity: 1
+  skyLightingColor: [1, 1, 1]
   ambientLight2DIntensity: 1
   ambientLight2DColor: [1, 1, 1]
   shadow2DQuality: low
-  ssaoEnabled: false
-  ssaoRadius: 0.5
-  ssaoIntensity: 1
-  ssaoBias: 0.025
-  ssaoHalfResolution: false
+  gtaoEnabled: false
+  gtaoRadius: 0.5
+  gtaoIntensity: 1
+  gtaoThinOccluders: 1
+  gtaoHalfResolution: false
   ssrEnabled: false
   ssrMaxDistance: 8
   ssrThickness: 0.5
@@ -62,6 +64,8 @@ shaderKeys:
   - type: depth
   - type: depth
     properties: 129
+  - type: depth
+    properties: 32897
   - type: ui
     properties: 2
   - type: ui
@@ -126,13 +130,18 @@ entities:
               - name: forwardSpeed
                 displayName: Forward Speed
                 type: Float
-                value: 120
-                defaultValue: 120
+                value: 165
+                defaultValue: 165
               - name: flapSpeed
                 displayName: Flap Speed
                 type: Float
-                value: 260
-                defaultValue: 260
+                value: 220
+                defaultValue: 220
+              - name: enableRotation
+                displayName: Enable Rotation
+                type: Bool
+                value: false
+                defaultValue: false
               - name: isPlaying
                 displayName: Moving Forward
                 type: Bool
@@ -207,14 +216,14 @@ entities:
         normAdjustJoint: 1
         normAdjustWeight: 1
         aabb:
-          min: [-0, -0, 0]
-          max: [34, 24, 0]
+          min: [-17, -12, 0]
+          max: [17, 12, 0]
         verticesAABB:
-          min: [-0, -0, 0]
-          max: [34, 24, 0]
+          min: [-17, -12, 0]
+          max: [17, 12, 0]
         worldAABB:
-          min: [162.36879, 314.86267, 12.088135]
-          max: [196.36879, 338.86267, 12.088135]
+          min: [145.36879, 302.86267, 12.088135]
+          max: [179.36879, 326.86267, 12.088135]
         receiveLights: false
         receiveIBL: false
         castShadows: true
@@ -232,7 +241,7 @@ entities:
         automaticFlipY: true
         flipY: true
         textureScaleFactor: 0
-        pivotPreset: bottom_left
+        pivotPreset: center
       script:
         scripts:
           - type: lua
@@ -1044,4 +1053,4 @@ entities:
                   - [26, 0]
                   - [26, 148.65163]
                   - [-26, 148.65163]
-shaderKeysHash: 0ea7e88a9e3f6053430bbf1ed83d1ac4780d9ce8
+shaderKeysHash: ""
